@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BEYOND LIMITS - Sneaker Memory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif;text-align:center;padding:25px 15px}
+h1{color:#ff6b22;letter-spacing:3px}
+p{color:#ddd}
+#info{margin:20px}
+#game{max-width:420px;margin:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.card{height:85px;background:#292929;border:2px solid #ff6b22;border-radius:12px;font-size:34px;display:grid;place-items:center;cursor:pointer}
+.card.open,.card.done{background:#ff6b22}
+button{background:#ff6b22;border:0;padding:13px 22px;border-radius:8px;font-weight:bold;margin:20px;cursor:pointer}
+</style>
+</head>
+<body>
+<h1>BEYOND LIMITS</h1>
+<p>LA CONFIANZA NO SE COMPRA, SE CONSTRUYE.</p>
+<h2>SNEAKER MEMORY</h2>
+<p>Encuentra las 8 parejas.</p>
+<div id="info">Movimientos: <span id="moves">0</span></div>
+<div id="game"></div>
+<h2 id="message"></h2>
+<button onclick="start()">REINICIAR JUEGO</button>
+<script>
+const symbols=["👟","⚽","🏀","🏆","👟","⚽","🏀","🏆","🥇","🔥","⭐","💪","🥇","🔥","⭐","💪"];
+let first=null,lock=false,moves=0,matches=0;
+function start(){
+let cards=[...symbols].sort(()=>Math.random()-.5);
+first=null;lock=false;moves=0;matches=0;
+document.getElementById("moves").textContent=0;
+document.getElementById("message").textContent="";
+document.getElementById("game").innerHTML="";
+cards.forEach(symbol=>{
+let c=document.createElement("div");
+c.className="card";c.dataset.symbol=symbol;c.textContent="❓";
+c.onclick=()=>flip(c);
+document.getElementById("game").appendChild(c);
+});
+}
+function flip(c){
+if(lock||c.classList.contains("open")||c.classList.contains("done"))return;
+c.textContent=c.dataset.symbol;c.classList.add("open");
+if(!first){first=c;return;}
+moves++;document.getElementById("moves").textContent=moves;
+if(first.dataset.symbol===c.dataset.symbol){
+first.classList.add("done");c.classList.add("done");
+first=null;matches++;
+if(matches===8)document.getElementById("message").textContent="¡ENHORABUENA! ¡LO HAS CONSEGUIDO!";
+}else{
+lock=true;let old=first;first=null;
+setTimeout(()=>{old.textContent="❓";c.textContent="❓";old.classList.remove("open");c.classList.remove("open");lock=false;},850);
+}
+}
+start();
+</script>
+</body>
+</html>
